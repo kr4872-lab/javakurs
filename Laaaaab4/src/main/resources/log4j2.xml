@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Properties>
+    <Property name="LOG_DIR">logs</Property>
+    <Property name="CONSOLE_PATTERN">%d{HH:mm:ss} %highlight{%-5level}{ERROR=red, WARN=yellow, INFO=green, DEBUG=cyan} %msg%n</Property>
+  </Properties>
+  <Appenders>
+    <Console name="Console" target="SYSTEM_OUT">
+      <PatternLayout pattern="${CONSOLE_PATTERN}"/>
+    </Console>
+    <RollingFile name="AppFile" fileName="${LOG_DIR}/app.log"
+      filePattern="${LOG_DIR}/archive/app-%d{yyyy-MM-dd}-%i.log.gz">
+      <PatternLayout pattern="%d %-5level %c - %msg%n"/>
+      <Policies><SizeBasedTriggeringPolicy size="1 MB"/></Policies>
+      <DefaultRolloverStrategy max="5"/>
+    </RollingFile>
+    <RollingFile name="ErrorFile" fileName="${LOG_DIR}/errors.log"
+      filePattern="${LOG_DIR}/archive/errors-%d{yyyy-MM-dd}-%i.log.gz">
+      <PatternLayout pattern="%d %-5level %c - %msg%n"/>
+      <Filters><ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/></Filters>
+      <Policies><SizeBasedTriggeringPolicy size="1 MB"/></Policies>
+      <DefaultRolloverStrategy max="5"/>
+    </RollingFile>
+    <RollingFile name="AuditFile" fileName="${LOG_DIR}/audit.log"
+      filePattern="${LOG_DIR}/archive/audit-%d{yyyy-MM-dd}-%i.log.gz">
+      <PatternLayout pattern="%d %-5level %c - %msg%n"/>
+      <Policies><SizeBasedTriggeringPolicy size="1 MB"/></Policies>
+      <DefaultRolloverStrategy max="5"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Logger name="taxes" level="debug" additivity="false">
+      <AppenderRef ref="Console"/>
+      <AppenderRef ref="AppFile"/>
+      <AppenderRef ref="ErrorFile"/>
+      <AppenderRef ref="AuditFile" level="INFO"/>
+    </Logger>
+    <Root level="info"><AppenderRef ref="Console"/><AppenderRef ref="AppFile"/></Root>
+  </Loggers>
+</Configuration>
